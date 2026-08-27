@@ -1,6 +1,6 @@
 # 2 · Der binäre Suchbaum
 
-> Sprecher: **Remi** (2.1 – 2.5) und **Dominick** (2.6 – 2.9) · ca. 11 Minuten
+> Sprecher: **Salli** (2.1 – 2.5) und **Dominick** (2.6 – 2.9) · ca. 11 Minuten
 
 ---
 
