@@ -1,0 +1,145 @@
+B+ BAUM DER ORDNUNG M = 4
+  max. 3 Schluessel pro Knoten
+  min. 2 Schluessel im Blatt, 1 im inneren Knoten
+
+============================================================
+ 1) EINFUEGEN - der Baum waechst nach OBEN
+============================================================
+
+   nach Einfuegen von 10   <-- der Baum ist gewachsen!
+   Ebene 0: [10]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von 20
+   Ebene 0: [10|20]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von  5
+   Ebene 0: [5|10|20]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von 15   <-- der Baum ist gewachsen!
+   Ebene 0: [15] 
+   Ebene 1: [5|10]* [15|20]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von 30
+   Ebene 0: [15] 
+   Ebene 1: [5|10]* [15|20|30]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von 25
+   Ebene 0: [15|25] 
+   Ebene 1: [5|10]* [15|20]* [25|30]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von 35
+   Ebene 0: [15|25] 
+   Ebene 1: [5|10]* [15|20]* [25|30|35]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von 40
+   Ebene 0: [15|25|35] 
+   Ebene 1: [5|10]* [15|20]* [25|30]* [35|40]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von  1
+   Ebene 0: [15|25|35] 
+   Ebene 1: [1|5|10]* [15|20]* [25|30]* [35|40]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von  3   <-- der Baum ist gewachsen!
+   Ebene 0: [25] 
+   Ebene 1: [5|15] [35] 
+   Ebene 2: [1|3]* [5|10]* [15|20]* [25|30]* [35|40]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von 50
+   Ebene 0: [25] 
+   Ebene 1: [5|15] [35] 
+   Ebene 2: [1|3]* [5|10]* [15|20]* [25|30]* [35|40|50]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Einfuegen von 45
+   Ebene 0: [25] 
+   Ebene 1: [5|15] [35|45] 
+   Ebene 2: [1|3]* [5|10]* [15|20]* [25|30]* [35|40]* [45|50]* 
+   (* = Blatt, dort stehen die Daten)
+
+   Gesamt: 6 Splits, Hoehe 3 bei 12 Werten
+
+============================================================
+ 2) SUCHEN - immer bis ganz nach unten
+============================================================
+   Suche 25:
+      Ebene 0: [25]  ->  Kind 1
+      Ebene 1: [35|45]  ->  Kind 0
+      Ebene 2 (Blatt): [25|30]
+      -> gefunden nach 3 Ebenen
+
+   Suche 33:
+      Ebene 0: [25]  ->  Kind 1
+      Ebene 1: [35|45]  ->  Kind 0
+      Ebene 2 (Blatt): [25|30]
+      -> nicht vorhanden
+
+   Jede Suche kostet genau 3 Zugriffe - unabhaengig davon,
+   wo der Wert steht. Das ist der Punkt bei Datenbank-Indizes.
+
+============================================================
+ 3) DIE BLATTKETTE - alle Daten sortiert
+============================================================
+   [1|3] -> [5|10] -> [15|20] -> [25|30] -> [35|40] -> [45|50] -> NULL
+
+============================================================
+ 4) BEREICHSSUCHE - der grosse Vorteil gegenueber dem BST
+============================================================
+   Bereich [15 .. 35]: 15 20 25 30 35 
+   -> 5 Treffer, dafuer 3 Blaetter besucht
+
+   Ein binaerer Suchbaum muesste dafuer staendig zwischen
+   Ebenen hin und her springen. Hier laufen wir nur geradeaus.
+
+============================================================
+ 5) LOESCHEN - Ausleihen und Verschmelzen
+============================================================
+
+   nach Loeschen von 1   (Knoten wurden verschmolzen)
+   Ebene 0: [25] 
+   Ebene 1: [15] [35|45] 
+   Ebene 2: [3|5|10]* [15|20]* [25|30]* [35|40]* [45|50]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Loeschen von 3
+   Ebene 0: [25] 
+   Ebene 1: [15] [35|45] 
+   Ebene 2: [5|10]* [15|20]* [25|30]* [35|40]* [45|50]* 
+   (* = Blatt, dort stehen die Daten)
+
+   nach Loeschen von 45   (Knoten wurden verschmolzen)
+   Ebene 0: [25] 
+   Ebene 1: [15] [35] 
+   Ebene 2: [5|10]* [15|20]* [25|30]* [35|40|50]* 
+   (* = Blatt, dort stehen die Daten)
+
+   Blattkette danach:
+   [5|10] -> [15|20] -> [25|30] -> [35|40|50] -> NULL
+
+   Gesamt: 6 Splits, 2 Verschmelzungen
+
+============================================================
+ 6) WARUM B+ BAEUME IN DATENBANKEN STECKEN
+============================================================
+   Unser Spielzeugbaum hat M = 4. Eine echte Datenbank
+   waehlt M so, dass ein Knoten genau in einen Plattenblock
+   passt - typisch rund 200 Kinder pro Knoten.
+
+   Hoehe 1:        200 Eintraege
+   Hoehe 2:     40'000 Eintraege
+   Hoehe 3:  8'000'000 Eintraege
+
+   Acht Millionen Datensaetze - und trotzdem nur DREI
+   Plattenzugriffe pro Suche. Ein binaerer Suchbaum
+   braeuchte dafuer rund 23 Ebenen.
+
+Speicher freigegeben. Fertig.

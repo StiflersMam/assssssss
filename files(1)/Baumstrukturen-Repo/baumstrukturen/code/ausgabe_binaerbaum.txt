@@ -1,0 +1,101 @@
+
+============================================================
+ 1) AUFBAU - Werte nacheinander einfuegen
+============================================================
+Eingefuegt: 50 30 70 20 40 60 80 35 
+
+Baum (um 90 Grad gedreht, rechts oben):
+
+                80
+        70
+                60
+50
+                40
+                        35
+        30
+                20
+
+Knoten: 8   Hoehe: 4
+
+============================================================
+ 2) SUCHEN
+============================================================
+Suche 35:
+   Pfad: 50 -> 30 -> 40 -> 35  -> gefunden nach 4 Vergleich(en)
+
+Suche 65 (nicht vorhanden):
+   Pfad: 50 -> 70 -> 60 -> NULL  -> nicht vorhanden (3 Vergleiche)
+
+Zum Vergleich: eine unsortierte Liste mit 8 Elementen
+braeuchte im schlechtesten Fall 8 Vergleiche.
+
+============================================================
+ 3) TRAVERSIERUNGEN
+============================================================
+Preorder   (Wurzel-links-rechts): 50 30 20 40 35 70 60 80 
+Inorder    (links-Wurzel-rechts): 20 30 35 40 50 60 70 80   <- sortiert!
+Postorder  (links-rechts-Wurzel): 20 35 40 30 60 80 70 50 
+Levelorder (Ebene fuer Ebene):    50 30 70 20 40 60 80 35 
+
+============================================================
+ 4) LOESCHEN - Fall 1: Blatt (Wert 20)
+============================================================
+Der Knoten 20 hat keine Kinder -> einfach entfernen.
+
+                80
+        70
+                60
+50
+                40
+                        35
+        30
+
+Inorder: 30 35 40 50 60 70 80 
+
+============================================================
+ 5) LOESCHEN - Fall 2: genau ein Kind (Wert 40)
+============================================================
+Der Knoten 40 hat nur das linke Kind 35.
+Das Kind rueckt an seine Stelle nach oben.
+
+                80
+        70
+                60
+50
+                35
+        30
+
+Inorder: 30 35 50 60 70 80 
+
+============================================================
+ 6) LOESCHEN - Fall 3: zwei Kinder (Wurzel 50)
+============================================================
+Die Wurzel 50 hat zwei Kinder.
+Inorder-Nachfolger = kleinster Wert im rechten Teilbaum = 60
+Dieser Wert wird kopiert, der alte Knoten danach geloescht.
+
+                80
+        70
+60
+                35
+        30
+
+Inorder: 30 35 60 70 80   <- immer noch sortiert, die Ordnung bleibt erhalten
+
+============================================================
+ 7) DER SCHLECHTESTE FALL - sortiert einfuegen
+============================================================
+Eingefuegt: 10 20 30 40 50 60 (bereits sortiert)
+
+                                        60
+                                50
+                        40
+                30
+        20
+10
+
+Hoehe: 6 bei 6 Knoten -> der Baum ist zu einer Liste entartet.
+Suchen kostet jetzt O(n) statt O(log n).
+Abhilfe: selbstbalancierende Baeume (AVL, Rot-Schwarz).
+
+Speicher freigegeben. Fertig.
